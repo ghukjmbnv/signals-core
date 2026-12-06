@@ -46,6 +46,11 @@
     <Compile Include="SingleChannelSignalReader.cs" />
     <Compile Include="OfflineFilter.cs" />
     <Compile Include="OnlineFilter.cs" />
+    <Compile Include="OutOfRangeEventArgs.cs" />
+    <Compile Include="SingleChannelRangeAnalyzer.cs" />
+    <Compile Include="ThresholdCutter.cs" />
+    <Compile Include="MarkupWriter.cs" />
+    <Compile Include="MarkupLoader.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
