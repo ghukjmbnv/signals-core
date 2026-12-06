@@ -2,9 +2,18 @@
 
 namespace SignalProcessing.Core
 {
-    // Этот класс хранит одномерный дискретный сигнал: частоту квантования и массив отсчётов.
+    /// <summary>
+    /// Представляет одномерный дискретный сигнал с заданной частотой квантования и массивом отсчётов.
+    /// </summary>
     public class SingleChannelSignal
     {
+        /// <summary>
+        /// Создаёт новый экземпляр одномерного сигнала.
+        /// </summary>
+        /// <param name="freq">Частота квантования сигнала, Гц.</param>
+        /// <param name="value">Массив значений отсчётов сигнала в условных единицах.</param>
+        /// <exception cref="ArgumentNullException">Выбрасывается, если <paramref name="value"/> равен <c>null</c>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Выбрасывается, если <paramref name="freq"/> не является конечным положительным числом.</exception>
         public SingleChannelSignal(float freq, float[] value)
         {
             if (value == null)
@@ -16,15 +25,24 @@ namespace SignalProcessing.Core
             Value = value;
         }
 
+        /// <summary>
+        /// Возвращает частоту квантования сигнала, Гц.
+        /// </summary>
         public float Freq { get; }
 
+        /// <summary>
+        /// Возвращает массив значений отсчётов сигнала.
+        /// </summary>
         public float[] Value { get; }
 
-        // Свойство формирует массив моментов времени (в секундах) для каждого отсчёта сигнала.
+        /// <summary>
+        /// Вычисляет массив моментов времени для каждого отсчёта сигнала, с.
+        /// </summary>
         public float[] TimeTick
         {
             get
             {
+                // Для каждого индекса i момент времени равен i / Freq.
                 float[] timeTick = new float[Value.Length];
                 for (int i = 0; i < Value.Length; i++)
                 {

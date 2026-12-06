@@ -4,9 +4,19 @@ using System.Linq;
 
 namespace SignalProcessing.Core
 {
-    // Этот статический класс выполняет офлайн-фильтрацию сигнала скользящим средним.
+    /// <summary>
+    /// Выполняет офлайн-фильтрацию одномерного сигнала методом скользящего среднего.
+    /// </summary>
     public static class OfflineFilter
     {
+        /// <summary>
+        /// Фильтрует массив отсчётов симметричным окном скользящего среднего с продлением крайних значений.
+        /// </summary>
+        /// <param name="data">Исходный массив отсчётов сигнала.</param>
+        /// <param name="windowSize">Размер окна фильтрации в отсчётах (положительное нечётное число).</param>
+        /// <returns>Новый массив отфильтрованных отсчётов той же длины.</returns>
+        /// <exception cref="ArgumentNullException">Выбрасывается, если <paramref name="data"/> равен <c>null</c>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Выбрасывается, если <paramref name="windowSize"/> не положителен или чётен.</exception>
         public static float[] Filter(float[] data, int windowSize)
         {
             if (data == null)
@@ -16,7 +26,7 @@ namespace SignalProcessing.Core
             if (data.Length == 0)
                 return new float[0];
 
-            // Расширяем сигнал слева первым значением, а справа — последним.
+            // Расширяем сигнал слева копиями первого отсчёта, справа — копиями последнего.
             int halfWindow = (windowSize - 1) / 2;
             IEnumerable<float> leftPad = Enumerable.Range(0, halfWindow).Select(_ => data[0]);
             IEnumerable<float> rightPad = Enumerable.Range(0, halfWindow).Select(_ => data[data.Length - 1]);
@@ -24,7 +34,7 @@ namespace SignalProcessing.Core
 
             float[] filtered = new float[data.Length];
 
-            // Для каждого отсчёта вычисляем среднее арифметическое по окну длины windowSize.
+            // Считаем среднее в окне для каждого исходного отсчёта.
             for (int i = 0; i < data.Length; i++)
             {
                 double sum = 0.0;

@@ -5,9 +5,18 @@ using System.IO;
 
 namespace SignalProcessing.Core
 {
-    // Этот статический класс загружает одномерный сигнал из текстового файла.
+    /// <summary>
+    /// Выполняет чтение одномерного сигнала из текстового файла.
+    /// </summary>
     public static class SingleChannelSignalReader
     {
+        /// <summary>
+        /// Загружает сигнал из текстового файла, где первая строка содержит частоту квантования (Гц), а остальные — отсчёты.
+        /// </summary>
+        /// <param name="filePath">Путь к входному текстовому файлу.</param>
+        /// <returns>Считанный экземпляр <see cref="SingleChannelSignal"/>.</returns>
+        /// <exception cref="ArgumentException">Выбрасывается, если <paramref name="filePath"/> пуст или состоит из пробелов.</exception>
+        /// <exception cref="InvalidDataException">Выбрасывается, если файл пуст, содержит некорректную частоту или нечисловую строку.</exception>
         public static SingleChannelSignal Read(string filePath)
         {
             if (string.IsNullOrWhiteSpace(filePath))
@@ -41,7 +50,7 @@ namespace SignalProcessing.Core
             }
         }
 
-        // Вспомогательный метод разбирает число с точкой или запятой.
+        // Метод пытается разобрать строковое представление числа в инвариантной и текущей локали.
         private static bool TryParseFloat(string text, out float value)
         {
             string trimmed = text.Trim();

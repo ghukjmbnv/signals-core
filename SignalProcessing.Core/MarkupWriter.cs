@@ -5,9 +5,19 @@ using System.IO;
 
 namespace SignalProcessing.Core
 {
-    // Этот статический класс записывает разметку участков зашкалов в текстовый файл.
+    /// <summary>
+    /// Сохраняет разметку участков выхода сигнала за диапазон в текстовый файл.
+    /// </summary>
     public static class MarkupWriter
     {
+        /// <summary>
+        /// Записывает частоту квантования и список интервалов разметки в файл.
+        /// </summary>
+        /// <param name="freq">Частота квантования размеченного сигнала, Гц.</param>
+        /// <param name="markup">Список интервалов выхода сигнала за диапазон.</param>
+        /// <param name="filePath">Путь к выходному файлу разметки.</param>
+        /// <exception cref="ArgumentNullException">Выбрасывается, если <paramref name="markup"/> равен <c>null</c>.</exception>
+        /// <exception cref="ArgumentException">Выбрасывается, если <paramref name="filePath"/> пуст.</exception>
         public static void Write(float freq, List<OutOfRangeEventArgs> markup, string filePath)
         {
             if (markup == null)

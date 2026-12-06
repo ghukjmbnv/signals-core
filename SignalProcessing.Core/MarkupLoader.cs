@@ -5,9 +5,19 @@ using System.IO;
 
 namespace SignalProcessing.Core
 {
-    // Этот статический класс загружает разметку участков зашкалов из текстового файла.
+    /// <summary>
+    /// Загружает разметку участков выхода сигнала за диапазон из текстового файла.
+    /// </summary>
     public static class MarkupLoader
     {
+        /// <summary>
+        /// Читает частоту квантования и список интервалов разметки из текстового файла.
+        /// </summary>
+        /// <param name="filePath">Путь к входному файлу разметки.</param>
+        /// <param name="freq">Считанная частота квантования сигнала, Гц.</param>
+        /// <returns>Список интервалов выхода сигнала за диапазон.</returns>
+        /// <exception cref="ArgumentException">Выбрасывается, если <paramref name="filePath"/> пуст.</exception>
+        /// <exception cref="InvalidDataException">Выбрасывается при пустом файле или нарушении формата строк.</exception>
         public static List<OutOfRangeEventArgs> Load(string filePath, out float freq)
         {
             if (string.IsNullOrWhiteSpace(filePath))

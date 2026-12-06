@@ -2,15 +2,27 @@
 
 namespace SignalProcessing.Core
 {
-    // Этот класс ищет непрерывные участки выхода сигнала за пределы заданного диапазона [min, max].
+    /// <summary>
+    /// Анализирует массив отсчётов сигнала и уведомляет об участках выхода за заданный диапазон.
+    /// </summary>
     public class SingleChannelRangeAnalyzer
     {
         private readonly float _min;
         private readonly float _max;
         private readonly int _minLength;
 
+        /// <summary>
+        /// Возникает при обнаружении участка выхода сигнала за пределы диапазона с длиной не менее минимальной.
+        /// </summary>
         public event EventHandler<OutOfRangeEventArgs> OutOfRange;
 
+        /// <summary>
+        /// Создаёт анализатор диапазона значений сигнала.
+        /// </summary>
+        /// <param name="min">Нижняя допустимая граница значения сигнала.</param>
+        /// <param name="max">Верхняя допустимая граница значения сигнала.</param>
+        /// <param name="minLength">Минимальная длительность участка выхода за диапазон, в отсчётах.</param>
+        /// <exception cref="ArgumentOutOfRangeException">Выбрасывается, если <paramref name="min"/> больше <paramref name="max"/> или <paramref name="minLength"/> не положителен.</exception>
         public SingleChannelRangeAnalyzer(float min, float max, int minLength)
         {
             if (min > max)
@@ -23,6 +35,11 @@ namespace SignalProcessing.Core
             _minLength = minLength;
         }
 
+        /// <summary>
+        /// Просматривает массив отсчётов и генерирует события для всех найденных участков выхода за диапазон.
+        /// </summary>
+        /// <param name="data">Массив отсчётов анализируемого сигнала.</param>
+        /// <exception cref="ArgumentNullException">Выбрасывается, если <paramref name="data"/> равен <c>null</c>.</exception>
         public void Analyze(float[] data)
         {
             if (data == null)
@@ -34,12 +51,10 @@ namespace SignalProcessing.Core
             {
                 bool outOfRange = data[i] < _min || data[i] > _max;
 
-                // Фиксируем начало нового участка выхода за диапазон.
                 if (outOfRange && start == -1)
                 {
                     start = i;
                 }
-                // Завершаем участок и проверяем, достаточно ли он длинный.
                 else if (!outOfRange && start != -1)
                 {
                     if (i - start >= _minLength)
@@ -50,7 +65,6 @@ namespace SignalProcessing.Core
                 }
             }
 
-            // Обрабатываем случай, когда выход за диапазон продолжался до конца массива.
             if (start != -1 && data.Length - start >= _minLength)
             {
                 OutOfRange?.Invoke(this, new OutOfRangeEventArgs(start, data.Length - 1));
