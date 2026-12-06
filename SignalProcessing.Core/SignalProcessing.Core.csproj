@@ -44,6 +44,8 @@
     <Compile Include="SingleChannelSignal.cs" />
     <Compile Include="SingleChannelSignalWriter.cs" />
     <Compile Include="SingleChannelSignalReader.cs" />
+    <Compile Include="OfflineFilter.cs" />
+    <Compile Include="OnlineFilter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
