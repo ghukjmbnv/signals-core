@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace SignalProcessing.Core
 {
@@ -42,13 +41,28 @@ namespace SignalProcessing.Core
 
             for (int i = 0; i < data.Length; i++)
             {
+                // При поступлении самого первого отсчёта x0 заполняем окно (windowSize - 1) копиями x0.
+                if (_buffer.Count == 0)
+                {
+                    for (int k = 0; k < _windowSize - 1; k++)
+                    {
+                        _buffer.Add(data[i]);
+                    }
+                }
+
                 _buffer.Add(data[i]);
                 if (_buffer.Count > _windowSize)
                 {
                     _buffer.RemoveAt(0);
                 }
 
-                result[i] = _buffer.Sum() / _windowSize;
+                double sum = 0.0;
+                for (int j = 0; j < _buffer.Count; j++)
+                {
+                    sum += _buffer[j];
+                }
+
+                result[i] = (float)(sum / _windowSize);
             }
 
             return result;
