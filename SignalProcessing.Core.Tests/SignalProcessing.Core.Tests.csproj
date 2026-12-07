@@ -66,6 +66,7 @@
     <Compile Include="SignalOperationsTests.cs" />
     <Compile Include="CircularBufferTests.cs" />
     <Compile Include="ResamplerTests.cs" />
+    <Compile Include="MedianFilterTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
