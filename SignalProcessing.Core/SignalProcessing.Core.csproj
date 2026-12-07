@@ -53,6 +53,7 @@
     <Compile Include="ThresholdCutter.cs" />
     <Compile Include="MarkupWriter.cs" />
     <Compile Include="MarkupLoader.cs" />
+    <Compile Include="SignalOperations.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
