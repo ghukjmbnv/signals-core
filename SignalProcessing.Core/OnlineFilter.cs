@@ -26,7 +26,7 @@ namespace SignalProcessing.Core
         }
 
         /// <summary>
-        /// Фильтрует очередной фрагмент сигнала с учётом накопленного состояния окна.
+        /// Фильтрует очередной фрагмент сигнала с сохранением состояния окна между вызовами.
         /// </summary>
         /// <param name="data">Массив очередных отсчётов сигнала.</param>
         /// <returns>Новый массив отфильтрованных отсчётов той же длины.</returns>
@@ -35,12 +35,13 @@ namespace SignalProcessing.Core
         {
             if (data == null)
                 throw new ArgumentNullException(nameof(data), "Массив отсчётов не может быть null.");
+            if (data.Length == 0)
+                return new float[0];
 
             float[] result = new float[data.Length];
 
             for (int i = 0; i < data.Length; i++)
             {
-                // Добавляем новый отсчёт и ограничиваем длину буфера размером окна.
                 _buffer.Add(data[i]);
                 if (_buffer.Count > _windowSize)
                 {
@@ -51,6 +52,14 @@ namespace SignalProcessing.Core
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Сбрасывает накопленное состояние фильтра, чтобы следующий вызов <see cref="Filter"/> начал обработку нового сигнала.
+        /// </summary>
+        public void Reset()
+        {
+            _buffer.Clear();
         }
     }
 }

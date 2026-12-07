@@ -39,11 +39,11 @@ namespace SignalProcessing.Core
         public void CutUp(float upThr)
         {
             EnsureSignalSet();
-            for (int i = 0; i < _signal.Value.Length; i++)
+            for (int i = 0; i < _signal.Data.Length; i++)
             {
-                if (_signal.Value[i] > upThr)
+                if (_signal.Data[i] > upThr)
                 {
-                    _signal.Value[i] = upThr;
+                    _signal.Data[i] = upThr;
                 }
             }
         }
@@ -56,11 +56,11 @@ namespace SignalProcessing.Core
         public void CutDown(float downThr)
         {
             EnsureSignalSet();
-            for (int i = 0; i < _signal.Value.Length; i++)
+            for (int i = 0; i < _signal.Data.Length; i++)
             {
-                if (_signal.Value[i] < downThr)
+                if (_signal.Data[i] < downThr)
                 {
-                    _signal.Value[i] = downThr;
+                    _signal.Data[i] = downThr;
                 }
             }
         }
@@ -74,15 +74,15 @@ namespace SignalProcessing.Core
         public void CutUpAndDown(float upThr, float downThr)
         {
             EnsureSignalSet();
-            for (int i = 0; i < _signal.Value.Length; i++)
+            for (int i = 0; i < _signal.Data.Length; i++)
             {
-                if (_signal.Value[i] > upThr)
+                if (_signal.Data[i] > upThr)
                 {
-                    _signal.Value[i] = upThr;
+                    _signal.Data[i] = upThr;
                 }
-                else if (_signal.Value[i] < downThr)
+                else if (_signal.Data[i] < downThr)
                 {
-                    _signal.Value[i] = downThr;
+                    _signal.Data[i] = downThr;
                 }
             }
         }

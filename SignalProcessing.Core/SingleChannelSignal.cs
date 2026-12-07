@@ -3,53 +3,36 @@
 namespace SignalProcessing.Core
 {
     /// <summary>
-    /// Представляет одномерный дискретный сигнал с заданной частотой квантования и массивом отсчётов.
+    /// Представляет одномерный дискретный сигнал с массивом отсчётов и частотой квантования.
     /// </summary>
     public class SingleChannelSignal
     {
         /// <summary>
         /// Создаёт новый экземпляр одномерного сигнала.
         /// </summary>
-        /// <param name="freq">Частота квантования сигнала, Гц.</param>
-        /// <param name="value">Массив значений отсчётов сигнала в условных единицах.</param>
-        /// <exception cref="ArgumentNullException">Выбрасывается, если <paramref name="value"/> равен <c>null</c>.</exception>
-        /// <exception cref="ArgumentOutOfRangeException">Выбрасывается, если <paramref name="freq"/> не является конечным положительным числом.</exception>
-        public SingleChannelSignal(float freq, float[] value)
+        /// <param name="data">Массив значений отсчётов сигнала (допускается пустой массив).</param>
+        /// <param name="frequency">Частота квантования сигнала, Гц (должна быть положительной).</param>
+        /// <exception cref="ArgumentNullException">Выбрасывается, если <paramref name="data"/> равен <c>null</c>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Выбрасывается, если <paramref name="frequency"/> не является конечным положительным числом.</exception>
+        public SingleChannelSignal(float[] data, float frequency)
         {
-            if (value == null)
-                throw new ArgumentNullException(nameof(value), "Массив отсчётов сигнала не может быть null.");
-            if (freq <= 0f || float.IsNaN(freq) || float.IsInfinity(freq))
-                throw new ArgumentOutOfRangeException(nameof(freq), "Частота квантования должна быть положительным числом.");
+            if (data == null)
+                throw new ArgumentNullException(nameof(data), "Массив отсчётов сигнала не может быть null.");
+            if (frequency <= 0f || float.IsNaN(frequency) || float.IsInfinity(frequency))
+                throw new ArgumentOutOfRangeException(nameof(frequency), "Частота квантования должна быть положительным числом.");
 
-            Freq = freq;
-            Value = value;
+            Data = data;
+            Frequency = frequency;
         }
-
-        /// <summary>
-        /// Возвращает частоту квантования сигнала, Гц.
-        /// </summary>
-        public float Freq { get; }
 
         /// <summary>
         /// Возвращает массив значений отсчётов сигнала.
         /// </summary>
-        public float[] Value { get; }
+        public float[] Data { get; }
 
         /// <summary>
-        /// Вычисляет массив моментов времени для каждого отсчёта сигнала, с.
+        /// Возвращает частоту квантования сигнала, Гц.
         /// </summary>
-        public float[] TimeTick
-        {
-            get
-            {
-                // Для каждого индекса i момент времени равен i / Freq.
-                float[] timeTick = new float[Value.Length];
-                for (int i = 0; i < Value.Length; i++)
-                {
-                    timeTick[i] = i / Freq;
-                }
-                return timeTick;
-            }
-        }
+        public float Frequency { get; }
     }
 }
