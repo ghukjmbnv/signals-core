@@ -59,7 +59,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AssertSignal.cs" />
+    <Compile Include="SingleChannelSignalTests.cs" />
     <Compile Include="OfflineFilterTests.cs" />
+    <Compile Include="OnlineFilterTests.cs" />
+    <Compile Include="SignalFileTests.cs" />
+    <Compile Include="SignalOperationsTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
