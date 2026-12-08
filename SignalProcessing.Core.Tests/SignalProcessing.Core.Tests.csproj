@@ -72,6 +72,9 @@
     <Compile Include="SineGeneratorTests.cs" />
     <Compile Include="LineGeneratorTests.cs" />
     <Compile Include="NoiseGeneratorTests.cs" />
+    <Compile Include="SquareGeneratorTests.cs" />
+    <Compile Include="SawtoothGeneratorTests.cs" />
+    <Compile Include="TriangleGeneratorTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
