@@ -58,6 +58,22 @@
     <Compile Include="Resampler.cs" />
     <Compile Include="OfflineMedianFilter.cs" />
     <Compile Include="OnlineMedianFilter.cs" />
+    <Compile Include="SamplingParameters.cs" />
+    <Compile Include="ISignalGenerator.cs" />
+    <Compile Include="GeneratorParameters.cs" />
+    <Compile Include="SineParameters.cs" />
+    <Compile Include="LineParameters.cs" />
+    <Compile Include="NoiseParameters.cs" />
+    <Compile Include="SineGenerator.cs" />
+    <Compile Include="LineGenerator.cs" />
+    <Compile Include="NoiseGenerator.cs" />
+    <Compile Include="SignalGeneratorFactory.cs" />
+    <Compile Include="SquareParameters.cs" />
+    <Compile Include="SquareGenerator.cs" />
+    <Compile Include="SawtoothParameters.cs" />
+    <Compile Include="SawtoothGenerator.cs" />
+    <Compile Include="TriangleParameters.cs" />
+    <Compile Include="TriangleGenerator.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
