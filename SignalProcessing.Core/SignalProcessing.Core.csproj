@@ -68,6 +68,12 @@
     <Compile Include="LineGenerator.cs" />
     <Compile Include="NoiseGenerator.cs" />
     <Compile Include="SignalGeneratorFactory.cs" />
+    <Compile Include="SquareParameters.cs" />
+    <Compile Include="SquareGenerator.cs" />
+    <Compile Include="SawtoothParameters.cs" />
+    <Compile Include="SawtoothGenerator.cs" />
+    <Compile Include="TriangleParameters.cs" />
+    <Compile Include="TriangleGenerator.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

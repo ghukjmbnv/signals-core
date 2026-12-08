@@ -27,6 +27,12 @@ namespace SignalProcessing.Core
                     return new LineGenerator(line.K, line.B);
                 case NoiseParameters noise:
                     return new NoiseGenerator(noise.Range, () => new Random());
+                case SquareParameters square:
+                    return new SquareGenerator(square.Period, square.Phase, square.Amplitude, square.DutyCycle);
+                case SawtoothParameters sawtooth:
+                    return new SawtoothGenerator(sawtooth.Period, sawtooth.Phase, sawtooth.Amplitude);
+                case TriangleParameters triangle:
+                    return new TriangleGenerator(triangle.Period, triangle.Phase, triangle.Amplitude);
                 default:
                     throw new NotSupportedException($"Неподдерживаемый тип: {parameters.GetType().Name}");
             }
