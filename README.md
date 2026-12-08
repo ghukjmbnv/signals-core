@@ -58,3 +58,11 @@ https://github.com/ghukjmbnv/signals-generator-app
 1. Открыть решение `SignalProcessing.Core.sln`.
 2. Выполнить восстановление NuGet-пакетов (происходит автоматически при сборке) и собрать решение (`Build → Build Solution`).
 3. Открыть окно `Test → Test Explorer` и нажать `Run All Tests`.
+
+## Генераторы сигналов (Strategy и Simple Factory)
+
+- `SamplingParameters` — неизменяемые общие параметры дискретизации (`SamplingRate`, `Duration`, `SampleCount`, `TimeAt`).
+- `ISignalGenerator` — общий интерфейс генерации сигнала.
+- `GeneratorParameters` и наследники: `SineParameters`, `LineParameters`, `NoiseParameters`, `SquareParameters`, `SawtoothParameters`, `TriangleParameters`.
+- Реализации генераторов: `SineGenerator`, `LineGenerator`, `NoiseGenerator`, `SquareGenerator` (меандр), `SawtoothGenerator` (пилообразный), `TriangleGenerator` (треугольный).
+- `SignalGeneratorFactory.Create(GeneratorParameters)` — простая фабрика, создающая нужный генератор по типу параметров.
