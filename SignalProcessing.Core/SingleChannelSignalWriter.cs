@@ -10,10 +10,10 @@ namespace SignalProcessing.Core
     public static class SingleChannelSignalWriter
     {
         /// <summary>
-        /// Сохраняет частоту квантования и отсчёты сигнала в текстовый файл.
+        /// Записывает частоту квантования (в первую строку) и все отсчёты сигнала (по одному на строку) в файл.
         /// </summary>
-        /// <param name="signal">Сигнал, который необходимо записать в файл.</param>
-        /// <param name="filePath">Путь к выходному файлу.</param>
+        /// <param name="signal">Записываемый сигнал.</param>
+        /// <param name="filePath">Путь к выходному текстовому файлу.</param>
         /// <exception cref="ArgumentNullException">Выбрасывается, если <paramref name="signal"/> равен <c>null</c>.</exception>
         /// <exception cref="ArgumentException">Выбрасывается, если <paramref name="filePath"/> пуст или состоит из пробелов.</exception>
         public static void Write(SingleChannelSignal signal, string filePath)
@@ -23,13 +23,13 @@ namespace SignalProcessing.Core
             if (string.IsNullOrWhiteSpace(filePath))
                 throw new ArgumentException("Путь к файлу не может быть пустым.", nameof(filePath));
 
-            // Используем InvariantCulture, чтобы точка всегда служила десятичным разделителем.
+            // Используем формат "R" и InvariantCulture, чтобы при обратном чтении значения совпадали точно.
             using (StreamWriter writer = new StreamWriter(filePath))
             {
-                writer.WriteLine(signal.Freq.ToString("R", CultureInfo.InvariantCulture));
-                foreach (float element in signal.Value)
+                writer.WriteLine(signal.Frequency.ToString("R", CultureInfo.InvariantCulture));
+                foreach (float sample in signal.Data)
                 {
-                    writer.WriteLine(element.ToString("R", CultureInfo.InvariantCulture));
+                    writer.WriteLine(sample.ToString("R", CultureInfo.InvariantCulture));
                 }
             }
         }

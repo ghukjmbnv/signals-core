@@ -53,6 +53,11 @@
     <Compile Include="ThresholdCutter.cs" />
     <Compile Include="MarkupWriter.cs" />
     <Compile Include="MarkupLoader.cs" />
+    <Compile Include="SignalOperations.cs" />
+    <Compile Include="CircularBuffer.cs" />
+    <Compile Include="Resampler.cs" />
+    <Compile Include="OfflineMedianFilter.cs" />
+    <Compile Include="OnlineMedianFilter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

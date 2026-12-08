@@ -11,12 +11,12 @@ namespace SignalProcessing.Core
     public static class SingleChannelSignalReader
     {
         /// <summary>
-        /// Загружает сигнал из текстового файла, где первая строка содержит частоту квантования (Гц), а остальные — отсчёты.
+        /// Читает сигнал из текстового файла: первая строка содержит частоту квантования (Гц), последующие — значения отсчётов.
         /// </summary>
         /// <param name="filePath">Путь к входному текстовому файлу.</param>
-        /// <returns>Считанный экземпляр <see cref="SingleChannelSignal"/>.</returns>
+        /// <returns>Загруженный экземпляр <see cref="SingleChannelSignal"/>.</returns>
         /// <exception cref="ArgumentException">Выбрасывается, если <paramref name="filePath"/> пуст или состоит из пробелов.</exception>
-        /// <exception cref="InvalidDataException">Выбрасывается, если файл пуст, содержит некорректную частоту или нечисловую строку.</exception>
+        /// <exception cref="InvalidDataException">Выбрасывается, если файл пуст, содержит нечисловую строку или неположительную частоту.</exception>
         public static SingleChannelSignal Read(string filePath)
         {
             if (string.IsNullOrWhiteSpace(filePath))
@@ -28,11 +28,12 @@ namespace SignalProcessing.Core
                 if (firstLine == null)
                     throw new InvalidDataException("Файл пуст (строка 1).");
 
-                if (!TryParseFloat(firstLine, out float freq) || freq <= 0f || float.IsNaN(freq) || float.IsInfinity(freq))
-                    throw new InvalidDataException("Некорректное значение частоты квантования в строке 1.");
+                if (!TryParseFloat(firstLine, out float frequency) || frequency <= 0f || float.IsNaN(frequency) || float.IsInfinity(frequency))
+                    throw new InvalidDataException("Некорректная частота квантования в строке 1.");
 
                 List<float> values = new List<float>();
                 int lineNumber = 1;
+
                 while (true)
                 {
                     string line = reader.ReadLine();
@@ -46,11 +47,11 @@ namespace SignalProcessing.Core
                     values.Add(sample);
                 }
 
-                return new SingleChannelSignal(freq, values.ToArray());
+                return new SingleChannelSignal(values.ToArray(), frequency);
             }
         }
 
-        // Метод пытается разобрать строковое представление числа в инвариантной и текущей локали.
+        // Метод пытается разобрать число сначала в инвариантной локали (с точкой), затем в текущей локали.
         private static bool TryParseFloat(string text, out float value)
         {
             string trimmed = text.Trim();

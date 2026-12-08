@@ -1,6 +1,6 @@
 # signals-core
 
-Библиотека предметной логики `SignalProcessing.Core` для обработки одномерных дискретных сигналов.
+Библиотека предметной логики `SignalProcessing.Core` и проект модульных тестов `SignalProcessing.Core.Tests` для обработки одномерных дискретных сигналов.
 
 ## Требования
 
@@ -9,15 +9,16 @@
 
 ## Состав решения
 
-- `SignalProcessing.Core.sln` — решение библиотеки.
-- `SignalProcessing.Core` — библиотека классов предметной логики (собирается самостоятельно, без графического приложения).
+- `SignalProcessing.Core.sln` — решение библиотеки и модульных тестов.
+- `SignalProcessing.Core` — библиотека классов предметной логики (собирается независимо от графического приложения).
+- `SignalProcessing.Core.Tests` — проект модульных тестов на xUnit 2.x.
 
 ## Связанные репозитории
 
 Библиотека используется в WPF-приложении из репозитория:
 https://github.com/ghukjmbnv/signals-generator-app
 
-Для совместной работы с приложением оба репозитория клонируются в один родительский каталог рядом друг с другом под своими именами:
+Оба репозитория клонируются в один родительский каталог рядом друг с другом под своими именами:
 
 ```text
 <рабочий каталог>\
@@ -25,19 +26,35 @@ https://github.com/ghukjmbnv/signals-generator-app
 └── signals-generator-app\
 ```
 
-Решение `SignalGenerator.sln` в парном репозитории ссылается на проект библиотеки по относительному пути `..\signals-core\SignalProcessing.Core\SignalProcessing.Core.csproj`, поэтому имена каталогов и их взаимное расположение изменять нельзя. При этом библиотека `SignalProcessing.Core.sln` собирается полностью независимо.
+Решение `SignalGenerator.sln` ссылается на проект библиотеки по относительному пути `..\signals-core\SignalProcessing.Core\SignalProcessing.Core.csproj`, поэтому имена каталогов и их расположение изменять нельзя.
 
 ## Состав библиотеки
 
 | Класс | Назначение | Исключения и условия |
 | --- | --- | --- |
-| `SingleChannelSignal` | Хранит массив отсчётов одномерного сигнала и частоту квантования (Гц), позволяет получить ось времени | `ArgumentNullException`, если массив отсчётов равен `null`; `ArgumentOutOfRangeException`, если частота не положительна |
-| `SingleChannelSignalWriter` | Записывает сигнал в текстовый файл (частота в первой строке, далее значения отсчётов) | `ArgumentNullException`, если сигнал или путь равен `null`; `ArgumentException`, если путь пустой |
-| `SingleChannelSignalReader` | Читает сигнал из текстового файла формата `SingleChannelSignalWriter` | `ArgumentException`, если путь пустой; `InvalidDataException`, если файл пуст, строка не является числом или частота не положительна |
-| `OfflineFilter` | Выполняет офлайн-фильтрацию сигнала скользящим средним с симметричным окном | `ArgumentNullException`, если массив данных равен `null`; `ArgumentOutOfRangeException`, если размер окна не положителен или чётен |
-| `OnlineFilter` | Выполняет потоковую (онлайн) фильтрацию скользящим средним с сохранением состояния между вызовами | `ArgumentOutOfRangeException`, если размер окна не положителен; `ArgumentNullException`, если массив данных равен `null` |
-| `SingleChannelRangeAnalyzer` | Ищет непрерывные участки выхода сигнала за заданный диапазон `[min, max]` с минимальной длительностью | `ArgumentOutOfRangeException`, если `min > max` или `minLength <= 0`; `ArgumentNullException`, если массив данных равен `null` |
-| `OutOfRangeEventArgs` | Хранит индексы начала и конца участка выхода сигнала за диапазон | `ArgumentOutOfRangeException`, если индексы отрицательны или `end < start` |
-| `ThresholdCutter` | Ограничивает значения сигнала сверху и/или снизу заданными порогами | `ArgumentNullException`, если сигнал равен `null`; `InvalidOperationException`, если сигнал не установлен перед обрезкой |
-| `MarkupWriter` | Сохраняет список интервалов разметки зашкалов в текстовый файл | `ArgumentNullException`, если список разметки равен `null`; `ArgumentException`, если путь пустой |
-| `MarkupLoader` | Загружает частоту и список интервалов разметки зашкалов из текстового файла | `ArgumentException`, если путь пустой; `InvalidDataException`, если файл повреждён |
+| `SingleChannelSignal` | Хранит массив отсчётов (`Data`) и частоту квантования (`Frequency`, Гц) | `ArgumentNullException` при `data == null`; `ArgumentOutOfRangeException` при `frequency <= 0` |
+| `SingleChannelSignalWriter` | Записывает частоту и отсчёты сигнала в текстовый файл | `ArgumentNullException` при `signal == null`; `ArgumentException` при пустом пути |
+| `SingleChannelSignalReader` | Читает сигнал из текстового файла | `ArgumentException` при пустом пути; `InvalidDataException` при пустом файле, нечисловой строке или неположительной частоте |
+| `OfflineFilter` | Офлайн-фильтрация скользящим средним с симметричным окном | `ArgumentNullException` при `data == null`; `ArgumentOutOfRangeException` при неположительном или чётном `windowSize` |
+| `OnlineFilter` | Потоковая фильтрация скользящим средним на основе `CircularBuffer<float>` и скользящей суммы `double` | `ArgumentOutOfRangeException` при `windowSize <= 0`; `ArgumentNullException` при `data == null` |
+| `SignalOperations` | Поэлементное суммирование (`Sum`) и последовательная склейка (`Concat`) сигналов | `ArgumentNullException` при `signals == null` или `null`-элементе; `ArgumentException` при пустом списке или расхождении частот более 1e-5 Гц |
+| `CircularBuffer<T>` | Циклический буфер фиксированной ёмкости на массиве с добавлением и индексированием за O(1) | `ArgumentOutOfRangeException` при `capacity <= 0` или выходе индекса за `[0, Count - 1]` |
+| `Resampler` | Пересчёт сигнала на новую частоту квантования линейной интерполяцией | `ArgumentNullException` при `signal == null`; `ArgumentOutOfRangeException` при `newFrequency <= 0` |
+| `OfflineMedianFilter` | Офлайн медианный фильтр с симметричным нечётным окном | `ArgumentNullException` при `data == null`; `ArgumentOutOfRangeException` при неположительном или чётном `windowSize` |
+| `OnlineMedianFilter` | Потоковый медианный фильтр на основе `CircularBuffer<float>` | `ArgumentOutOfRangeException` при неположительном или чётном `windowSize`; `ArgumentNullException` при `data == null` |
+| `SingleChannelRangeAnalyzer` | Поиск участков выхода сигнала за заданный диапазон `[min, max]` | `ArgumentOutOfRangeException` при `min > max` или `minLength <= 0`; `ArgumentNullException` при `data == null` |
+| `OutOfRangeEventArgs` | Границы участка выхода сигнала за диапазон | `ArgumentOutOfRangeException` при отрицательном `start` или `end < start` |
+| `ThresholdCutter` | Пороговое ограничение значений сигнала сверху и снизу | `ArgumentNullException` при `signal == null`; `InvalidOperationException` при вызове без сигнала |
+| `MarkupWriter` / `MarkupLoader` | Сохранение и загрузка разметки интервалов зашкалов | `ArgumentNullException`, `ArgumentException`, `InvalidDataException` |
+
+## Запуск тестов
+
+Для запуска модульных тестов используются NuGet-пакеты:
+- `xunit` (ветка 2.x, версия `2.9.3`)
+- `xunit.runner.visualstudio` (`2.8.2`)
+- `Microsoft.NET.Test.Sdk` (`17.11.1`)
+
+Порядок запуска в Visual Studio:
+1. Открыть решение `SignalProcessing.Core.sln`.
+2. Выполнить восстановление NuGet-пакетов (происходит автоматически при сборке) и собрать решение (`Build → Build Solution`).
+3. Открыть окно `Test → Test Explorer` и нажать `Run All Tests`.

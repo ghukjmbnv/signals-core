@@ -1,16 +1,16 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace SignalProcessing.Core
 {
     /// <summary>
-    /// Выполняет потоковую (онлайн) фильтрацию одномерного сигнала методом скользящего среднего.
+    /// Выполняет потоковую (онлайн) фильтрацию одномерного сигнала методом скользящего среднего
+    /// с использованием циклического буфера и скользящей суммы.
     /// </summary>
     public class OnlineFilter
     {
         private readonly int _windowSize;
-        private readonly List<float> _buffer = new List<float>();
+        private readonly CircularBuffer<float> _buffer;
+        private double _runningSum;
 
         /// <summary>
         /// Инициализирует онлайн-фильтр с заданным размером окна.
@@ -23,10 +23,12 @@ namespace SignalProcessing.Core
                 throw new ArgumentOutOfRangeException(nameof(windowSize), "Размер окна должен быть положительным числом.");
 
             _windowSize = windowSize;
+            _buffer = new CircularBuffer<float>(windowSize);
+            _runningSum = 0.0;
         }
 
         /// <summary>
-        /// Фильтрует очередной фрагмент сигнала с учётом накопленного состояния окна.
+        /// Фильтрует очередной фрагмент сигнала за время O(1) на один отсчёт с сохранением состояния между вызовами.
         /// </summary>
         /// <param name="data">Массив очередных отсчётов сигнала.</param>
         /// <returns>Новый массив отфильтрованных отсчётов той же длины.</returns>
@@ -35,22 +37,47 @@ namespace SignalProcessing.Core
         {
             if (data == null)
                 throw new ArgumentNullException(nameof(data), "Массив отсчётов не может быть null.");
+            if (data.Length == 0)
+                return new float[0];
 
             float[] result = new float[data.Length];
 
             for (int i = 0; i < data.Length; i++)
             {
-                // Добавляем новый отсчёт и ограничиваем длину буфера размером окна.
-                _buffer.Add(data[i]);
-                if (_buffer.Count > _windowSize)
+                float sample = data[i];
+
+                // При поступлении первого отсчёта сигнала заполняем окно (windowSize - 1) копиями этого отсчёта.
+                if (_buffer.Count == 0 && _windowSize > 1)
                 {
-                    _buffer.RemoveAt(0);
+                    for (int k = 0; k < _windowSize - 1; k++)
+                    {
+                        _buffer.Add(sample);
+                    }
+                    _runningSum = (double)(_windowSize - 1) * sample;
                 }
 
-                result[i] = _buffer.Sum() / _windowSize;
+                // Если буфер уже заполнен, вычитаем самый старый элемент перед его вытеснением.
+                if (_buffer.IsFull)
+                {
+                    _runningSum -= _buffer[0];
+                }
+
+                _buffer.Add(sample);
+                _runningSum += sample;
+
+                result[i] = (float)(_runningSum / _windowSize);
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Сбрасывает состояние фильтра и очищает циклический буфер, чтобы следующий вызов <see cref="Filter"/> начал новый сигнал.
+        /// </summary>
+        public void Reset()
+        {
+            _buffer.Clear();
+            _runningSum = 0.0;
         }
     }
 }
