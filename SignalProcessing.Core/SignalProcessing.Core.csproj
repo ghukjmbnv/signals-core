@@ -60,6 +60,13 @@
     <Compile Include="OnlineMedianFilter.cs" />
     <Compile Include="SamplingParameters.cs" />
     <Compile Include="ISignalGenerator.cs" />
+    <Compile Include="GeneratorParameters.cs" />
+    <Compile Include="SineParameters.cs" />
+    <Compile Include="LineParameters.cs" />
+    <Compile Include="NoiseParameters.cs" />
+    <Compile Include="SineGenerator.cs" />
+    <Compile Include="LineGenerator.cs" />
+    <Compile Include="NoiseGenerator.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
