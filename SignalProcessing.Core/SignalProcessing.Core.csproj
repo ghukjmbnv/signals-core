@@ -74,6 +74,13 @@
     <Compile Include="SawtoothGenerator.cs" />
     <Compile Include="TriangleParameters.cs" />
     <Compile Include="TriangleGenerator.cs" />
+    <Compile Include="CrossingDirection.cs" />
+    <Compile Include="SignalMarker.cs" />
+    <Compile Include="SignalAnalysisResult.cs" />
+    <Compile Include="MarkerDetectedEventArgs.cs" />
+    <Compile Include="ThresholdAnalyzer.cs" />
+    <Compile Include="CrossingCounter.cs" />
+    <Compile Include="PeriodEstimator.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
