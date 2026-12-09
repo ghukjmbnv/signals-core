@@ -79,6 +79,8 @@
     <Compile Include="SignalAnalysisResultTests.cs" />
     <Compile Include="MarkerDetectedEventArgsTests.cs" />
     <Compile Include="ThresholdAnalyzerTests.cs" />
+    <Compile Include="CrossingCounterTests.cs" />
+    <Compile Include="PeriodEstimatorTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
