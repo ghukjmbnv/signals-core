@@ -66,3 +66,13 @@ https://github.com/ghukjmbnv/signals-generator-app
 - `GeneratorParameters` и наследники: `SineParameters`, `LineParameters`, `NoiseParameters`, `SquareParameters`, `SawtoothParameters`, `TriangleParameters`.
 - Реализации генераторов: `SineGenerator`, `LineGenerator`, `NoiseGenerator`, `SquareGenerator` (меандр), `SawtoothGenerator` (пилообразный), `TriangleGenerator` (треугольный).
 - `SignalGeneratorFactory.Create(GeneratorParameters)` — простая фабрика, создающая нужный генератор по типу параметров.
+
+## Анализ пересечений порога (Observer)
+
+- `CrossingDirection` — направление пересечения порога (`Up`, `Down`).
+- `SignalMarker` — неизменяемая модель маркера пересечения (индекс отсчёта и направление).
+- `SignalAnalysisResult` — неизменяемый результат анализа со ссылкой на сигнал и коллекцией маркеров `AsReadOnly()`.
+- `MarkerDetectedEventArgs` — данные события обнаружения маркера (вычисленные `Time` в секундах и `Value`).
+- `ThresholdAnalyzer` — источник события `MarkerDetected`; проверяет `signal`, `threshold` и отсутствие `NaN`/бесконечности до генерации событий.
+- `CrossingCounter` — подписчик, подсчитывающий число пересечений вверх (`UpCount`) и вниз (`DownCount`).
+- `PeriodEstimator` — подписчик, оценивающий средний период сигнала по последовательным пересечениям порога вверх (`EstimatedPeriod`).
